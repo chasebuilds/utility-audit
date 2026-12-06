@@ -1,0 +1,2029 @@
+{
+ "tool": "utility-audit 0.1.0",
+ "note": "All data is synthetic. Modeled on common utility bill audit and energy management practice; not an energy audit, not engineering or legal advice.",
+ "caveat": "A finding is an item to check with the utility, not proof of an overcharge. The utility may have a reason the bills alone do not show, such as a rider, a correction or a meter change. Ask before you dispute.",
+ "policy": "Example utility bill audit policy",
+ "totals": {
+  "sites": 8,
+  "accounts": 23,
+  "bills": 822,
+  "kept": 817,
+  "left_out": 5,
+  "problems": 0,
+  "findings": 36,
+  "by_rule": {
+   "UA001": 5,
+   "UA002": 3,
+   "UA003": 3,
+   "UA004": 2,
+   "UA005": 3,
+   "UA006": 2,
+   "UA007": 4,
+   "UA008": 3,
+   "UA009": 4,
+   "UA010": 2,
+   "UA011": 3,
+   "UA012": 2
+  },
+  "first": "2023-06-05",
+  "last": "2026-06-22",
+  "fiscal_years": [
+   "FY2024",
+   "FY2025",
+   "FY2026"
+  ],
+  "start_month": 7,
+  "billed_cents": 167854860,
+  "by_commodity": {
+   "electric": 137304666,
+   "gas": 24591748,
+   "water": 5958446
+  },
+  "rerated": 817,
+  "rerate_off": 5,
+  "rerate_over_cents": 62346,
+  "savings_cents": {
+   "refund": 533113,
+   "avoidable": 22211,
+   "rate review": 5105304,
+   "usage": 361315
+  },
+  "savings_n": {
+   "refund": 14,
+   "avoidable": 4,
+   "rate review": 9,
+   "usage": 6
+  },
+  "fits": 23,
+  "trusted": 23,
+  "weather_days": 1157
+ },
+ "story": [
+  "Across 8 sites and 23 accounts, 822 bills ending Jul 2023 to Jun 2026 came to $1,678,548.60: electric $1,373,046.66, gas $245,917.48, water $59,584.46.",
+  "Re-rating 817 kept bills against their tariffs found 5 off by more than the tolerance; 4 of them overcharged, by $623.46 in all.",
+  "Refund candidates from billing errors come to $5,331.13 across 14 items (UA001, UA002, UA005, UA008, UA012); the largest: duplicate bill on A0602, $1,769.76.",
+  "A demand spike at S03 (A0301) in Jul 2025: metered demand 213 kW, 61.4% above the previous 12-month peak of 132 kW. Through the demand ratchet it added $11,591.36 to the demand charges of 11 later bills.",
+  "23 of 23 accounts have a trusted baseline weather fit (CV(RMSE) at most 20%); 16 use a weather term, the strongest A0802 gas (base + heating 60F, R squared 99.9%); the loosest trusted fit is A0302 at 5%.",
+  "Weather-normalized annual use, baseline year against the latest 12 bills, moved between -3.1% (A0802 gas) and +2.3% (A0101 electric) across 23 accounts.",
+  "4 bills used more than 30% above expectation; the largest, A0103 water at S01 in Aug 2025, was 2.1 times expected. The excess cost about $1,452.35 in energy charges.",
+  "In FY2026, energy use intensity ranged from 31.7 kBtu per sq ft (S02, warehouse) to 400 (S06, restaurant).",
+  "From FY2024 to FY2026, cost per unit went from 12.29 to 14.12 cents per kWh, $1.12 to $1.21 per therm and $6.72 to $7.18 per kgal.",
+  "Rate review: 4 accounts would have cost less on another schedule over the last 12 bills; the largest is A0501, $10,159.50 less on ELEC-A, if the account is eligible.",
+  "2 runs of estimated reads and 4 late fees ($222.11) are habits worth fixing: ask for actual reads and pay on time.",
+  "36 findings across 12 rules; 5 bills left out of the numbers (duplicates and bills after an account closed)."
+ ],
+ "findings": [
+  {
+   "rule": "UA001",
+   "site": "S01",
+   "account": "A0101",
+   "bill_id": "B000483",
+   "period_end": "2025-04-03",
+   "cents": 22157,
+   "detail": "billed $5,660.68, ELEC-B effective 2024-07-01 gives $5,439.11: overcharge of $221.57"
+  },
+  {
+   "rule": "UA001",
+   "site": "S02",
+   "account": "A0201",
+   "bill_id": "B000266",
+   "period_end": "2024-06-16",
+   "cents": 23309,
+   "detail": "billed $4,592.91, ELEC-B effective 2023-01-01 gives $4,359.82: overcharge of $233.09"
+  },
+  {
+   "rule": "UA001",
+   "site": "S02",
+   "account": "A0202",
+   "bill_id": "B000485",
+   "period_end": "2025-04-04",
+   "cents": 0,
+   "detail": "billed $1,310.12, GAS-A effective 2024-11-01 gives $1,453.61: undercharge of $143.49; the utility may back-bill it"
+  },
+  {
+   "rule": "UA001",
+   "site": "S03",
+   "account": "A0301",
+   "bill_id": "B000359",
+   "period_end": "2024-10-17",
+   "cents": 15894,
+   "detail": "billed $4,261.62, ELEC-B effective 2024-07-01 gives $4,102.68: overcharge of $158.94"
+  },
+  {
+   "rule": "UA001",
+   "site": "S04",
+   "account": "A0402",
+   "bill_id": "B000639",
+   "period_end": "2025-10-21",
+   "cents": 986,
+   "detail": "billed $271.68, GAS-A effective 2024-11-01 gives $261.82: overcharge of $9.86"
+  },
+  {
+   "rule": "UA002",
+   "site": "S01",
+   "account": "A0103",
+   "bill_id": "B000418",
+   "period_end": "2025-01-09",
+   "cents": 0,
+   "detail": "total $159.50, line items add to $184.50 (-$25)"
+  },
+  {
+   "rule": "UA002",
+   "site": "S02",
+   "account": "A0203",
+   "bill_id": "B000015",
+   "period_end": "2023-07-19",
+   "cents": 4500,
+   "detail": "total $249, line items add to $204 (+$45)"
+  },
+  {
+   "rule": "UA002",
+   "site": "S03",
+   "account": "A0301",
+   "bill_id": "B000246",
+   "period_end": "2024-05-19",
+   "cents": 12000,
+   "detail": "total $4,143.96, line items add to $4,023.96 (+$120)"
+  },
+  {
+   "rule": "UA003",
+   "site": "S06",
+   "account": "A0603",
+   "bill_id": "B000753",
+   "period_end": "2026-03-22",
+   "cents": 0,
+   "detail": "31 days with no bill between 2026-01-22 and 2026-02-23"
+  },
+  {
+   "rule": "UA003",
+   "site": "S08",
+   "account": "A0803",
+   "bill_id": "B000320",
+   "period_end": "2024-08-21",
+   "cents": 0,
+   "detail": "a 60-day billing period, outside 25 to 35 days"
+  },
+  {
+   "rule": "UA003",
+   "site": "S08",
+   "account": "A0803",
+   "bill_id": "B000796",
+   "period_end": "2026-05-21",
+   "cents": 0,
+   "detail": "31 days with no bill between 2026-03-22 and 2026-04-23"
+  },
+  {
+   "rule": "UA004",
+   "site": "S01",
+   "account": "A0102",
+   "bill_id": "B000475",
+   "period_end": "2025-03-20",
+   "cents": 0,
+   "detail": "starts 2025-02-17, 4 days before the previous bill ended on 2025-02-20"
+  },
+  {
+   "rule": "UA004",
+   "site": "S06",
+   "account": "A0603",
+   "bill_id": "B000206",
+   "period_end": "2024-03-22",
+   "cents": 0,
+   "detail": "starts 2024-02-20, 5 days before the previous bill ended on 2024-02-24"
+  },
+  {
+   "rule": "UA005",
+   "site": "S02",
+   "account": "A0202",
+   "bill_id": "B000821",
+   "period_end": "2024-05-06",
+   "cents": 76802,
+   "detail": "same period 2024-04-06 to 2024-05-06 as an earlier bill; $768.02 billed again"
+  },
+  {
+   "rule": "UA005",
+   "site": "S06",
+   "account": "A0602",
+   "bill_id": "B000820",
+   "period_end": "2024-04-15",
+   "cents": 176976,
+   "detail": "same period 2024-03-15 to 2024-04-15 as an earlier bill; $1,769.76 billed again"
+  },
+  {
+   "rule": "UA005",
+   "site": "S07",
+   "account": "A0701",
+   "bill_id": "B000822",
+   "period_end": "2026-06-19",
+   "cents": 114469,
+   "detail": "same period 2026-05-22 to 2026-06-19 as an earlier bill; $1,144.69 billed again"
+  },
+  {
+   "rule": "UA006",
+   "site": "S06",
+   "account": "A0602",
+   "bill_id": "B000540",
+   "period_end": "2025-06-15",
+   "cents": 0,
+   "detail": "3 estimated reads in a row, Mar 2025 to May 2025; this true-up bill shows 2,857 therms"
+  },
+  {
+   "rule": "UA006",
+   "site": "S08",
+   "account": "A0803",
+   "bill_id": "B000665",
+   "period_end": "2025-11-21",
+   "cents": 0,
+   "detail": "4 estimated reads in a row, Jul 2025 to Oct 2025; this true-up bill shows 142 kgal"
+  },
+  {
+   "rule": "UA007",
+   "site": "S01",
+   "account": "A0102",
+   "bill_id": "B000155",
+   "period_end": "2024-01-20",
+   "cents": 1723,
+   "detail": "late fee of $17.23"
+  },
+  {
+   "rule": "UA007",
+   "site": "S02",
+   "account": "A0203",
+   "bill_id": "B000293",
+   "period_end": "2024-07-20",
+   "cents": 306,
+   "detail": "late fee of $3.06"
+  },
+  {
+   "rule": "UA007",
+   "site": "S03",
+   "account": "A0302",
+   "bill_id": "B000738",
+   "period_end": "2026-03-09",
+   "cents": 1427,
+   "detail": "late fee of $14.27"
+  },
+  {
+   "rule": "UA007",
+   "site": "S08",
+   "account": "A0801",
+   "bill_id": "B000569",
+   "period_end": "2025-07-19",
+   "cents": 18755,
+   "detail": "late fee of $187.55"
+  },
+  {
+   "rule": "UA008",
+   "site": "S05",
+   "account": "A0501",
+   "bill_id": "B000285",
+   "period_end": "2024-07-11",
+   "cents": 24080,
+   "detail": "$240.80 tax on an account marked tax exempt"
+  },
+  {
+   "rule": "UA008",
+   "site": "S05",
+   "account": "A0501",
+   "bill_id": "B000740",
+   "period_end": "2026-03-12",
+   "cents": 21095,
+   "detail": "$210.95 tax on an account marked tax exempt"
+  },
+  {
+   "rule": "UA008",
+   "site": "S05",
+   "account": "A0502",
+   "bill_id": "B000473",
+   "period_end": "2025-03-17",
+   "cents": 3479,
+   "detail": "$34.79 tax on an account marked tax exempt"
+  },
+  {
+   "rule": "UA009",
+   "site": "S01",
+   "account": "A0103",
+   "bill_id": "B000581",
+   "period_end": "2025-08-10",
+   "cents": 18229,
+   "detail": "56 kgal against an expected 26 (weather model), 2.13 times"
+  },
+  {
+   "rule": "UA009",
+   "site": "S06",
+   "account": "A0603",
+   "bill_id": "B000818",
+   "period_end": "2026-06-22",
+   "cents": 22343,
+   "detail": "80 kgal against an expected 44 (weather model), 1.81 times"
+  },
+  {
+   "rule": "UA009",
+   "site": "S07",
+   "account": "A0701",
+   "bill_id": "B000523",
+   "period_end": "2025-05-19",
+   "cents": 44958,
+   "detail": "8,775 kWh against an expected 5,575 (weather model), 1.57 times"
+  },
+  {
+   "rule": "UA009",
+   "site": "S08",
+   "account": "A0802",
+   "bill_id": "B000779",
+   "period_end": "2026-05-06",
+   "cents": 59705,
+   "detail": "1,582 therms against an expected 976 (weather model), 1.62 times"
+  },
+  {
+   "rule": "UA010",
+   "site": "S03",
+   "account": "A0301",
+   "bill_id": "B000567",
+   "period_end": "2025-07-19",
+   "cents": 119880,
+   "detail": "metered demand 213 kW, 61.4% above the previous 12-month peak of 132 kW"
+  },
+  {
+   "rule": "UA010",
+   "site": "S05",
+   "account": "A0501",
+   "bill_id": "B000561",
+   "period_end": "2025-07-13",
+   "cents": 96200,
+   "detail": "metered demand 181 kW, 56% above the previous 12-month peak of 116 kW"
+  },
+  {
+   "rule": "UA011",
+   "site": "S01",
+   "account": "A0101",
+   "bill_id": "B000622",
+   "period_end": "2025-10-05",
+   "cents": 0,
+   "detail": "meter multiplier 1 on the bill, 40 on file: usage may be off by a factor of 40"
+  },
+  {
+   "rule": "UA011",
+   "site": "S04",
+   "account": "A0403",
+   "bill_id": "B000721",
+   "period_end": "2026-02-14",
+   "cents": 0,
+   "detail": "usage is in ccf, but a water account bills in kgal"
+  },
+  {
+   "rule": "UA011",
+   "site": "S06",
+   "account": "A0601",
+   "bill_id": "B000507",
+   "period_end": "2025-05-04",
+   "cents": 0,
+   "detail": "usage is in MWh, but an electric account bills in kWh"
+  },
+  {
+   "rule": "UA012",
+   "site": "S07",
+   "account": "A0702",
+   "bill_id": "B000650",
+   "period_end": "2025-11-10",
+   "cents": 13103,
+   "detail": "period starts 2025-10-10, after the account closed on 2025-10-09; $131.03 billed"
+  },
+  {
+   "rule": "UA012",
+   "site": "S07",
+   "account": "A0702",
+   "bill_id": "B000672",
+   "period_end": "2025-12-10",
+   "cents": 24263,
+   "detail": "period starts 2025-11-11, after the account closed on 2025-10-09; $242.63 billed"
+  }
+ ],
+ "accounts": [
+  {
+   "account": "A0101",
+   "site": "S01",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-B",
+   "baseline": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "1289.9081",
+    "heat_slope": "0",
+    "cool_slope": "74.6007",
+    "r2_pct": "99.2166",
+    "cv_rmse_pct": "2.3745",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 65F + cooling 65F",
+    "heat_base_f": 65,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "1276.3694",
+    "heat_slope": "3.4877",
+    "cool_slope": "76.9124",
+    "r2_pct": "98.5036",
+    "cv_rmse_pct": "2.9485",
+    "trusted": true
+   },
+   "normalized_baseline": "567157.01",
+   "normalized_latest": "580235.971",
+   "change_pct": "2.3061"
+  },
+  {
+   "account": "A0102",
+   "site": "S01",
+   "commodity": "gas",
+   "rate_schedule": "GAS-A",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "5.1048",
+    "heat_slope": "1.5466",
+    "cool_slope": "0",
+    "r2_pct": "99.9146",
+    "cv_rmse_pct": "2.466",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F + cooling 70F",
+    "heat_base_f": 60,
+    "cool_base_f": 70,
+    "bills": 12,
+    "base_per_day": "4.6285",
+    "heat_slope": "1.5882",
+    "cool_slope": "0.0692",
+    "r2_pct": "99.9457",
+    "cv_rmse_pct": "2.0769",
+    "trusted": true
+   },
+   "normalized_baseline": "6857.9162",
+   "normalized_latest": "6865.2358",
+   "change_pct": "0.1067"
+  },
+  {
+   "account": "A0103",
+   "site": "S01",
+   "commodity": "water",
+   "rate_schedule": "WATER-A",
+   "baseline": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.8775",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.9019",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.8842",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.6623",
+    "trusted": true
+   },
+   "normalized_baseline": "320.2958",
+   "normalized_latest": "322.7477",
+   "change_pct": "0.7655"
+  },
+  {
+   "account": "A0201",
+   "site": "S02",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-B",
+   "baseline": {
+    "model": "base + cooling 70F",
+    "heat_base_f": null,
+    "cool_base_f": 70,
+    "bills": 12,
+    "base_per_day": "1104.5949",
+    "heat_slope": "0",
+    "cool_slope": "47.4144",
+    "r2_pct": "95.7083",
+    "cv_rmse_pct": "2.7708",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 50F + cooling 60F",
+    "heat_base_f": 50,
+    "cool_base_f": 60,
+    "bills": 12,
+    "base_per_day": "1075.1915",
+    "heat_slope": "1.8849",
+    "cool_slope": "17.1757",
+    "r2_pct": "94.8952",
+    "cv_rmse_pct": "2.4044",
+    "trusted": true
+   },
+   "normalized_baseline": "435233.2459",
+   "normalized_latest": "430224.2767",
+   "change_pct": "-1.1509"
+  },
+  {
+   "account": "A0202",
+   "site": "S02",
+   "commodity": "gas",
+   "rate_schedule": "GAS-A",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "3.0273",
+    "heat_slope": "3.4647",
+    "cool_slope": "0",
+    "r2_pct": "99.898",
+    "cv_rmse_pct": "3.4744",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "2.9412",
+    "heat_slope": "3.4825",
+    "cool_slope": "0",
+    "r2_pct": "99.9074",
+    "cv_rmse_pct": "3.1898",
+    "trusted": true
+   },
+   "normalized_baseline": "12294.0673",
+   "normalized_latest": "12320.1583",
+   "change_pct": "0.2122"
+  },
+  {
+   "account": "A0203",
+   "site": "S02",
+   "commodity": "water",
+   "rate_schedule": "WATER-A",
+   "baseline": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "1.0108",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.9034",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.9916",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.9029",
+    "trusted": true
+   },
+   "normalized_baseline": "368.9376",
+   "normalized_latest": "361.9229",
+   "change_pct": "-1.9013"
+  },
+  {
+   "account": "A0301",
+   "site": "S03",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-B",
+   "baseline": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "904.4563",
+    "heat_slope": "0",
+    "cool_slope": "47.6634",
+    "r2_pct": "98.0493",
+    "cv_rmse_pct": "3.3848",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "893.9351",
+    "heat_slope": "0",
+    "cool_slope": "42.9699",
+    "r2_pct": "97.5555",
+    "cv_rmse_pct": "3.236",
+    "trusted": true
+   },
+   "normalized_baseline": "391679.8019",
+   "normalized_latest": "381778.3532",
+   "change_pct": "-2.5279"
+  },
+  {
+   "account": "A0302",
+   "site": "S03",
+   "commodity": "gas",
+   "rate_schedule": "GAS-A",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "1.9634",
+    "heat_slope": "0.9023",
+    "cool_slope": "0",
+    "r2_pct": "99.8105",
+    "cv_rmse_pct": "5.0246",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "1.9831",
+    "heat_slope": "0.8763",
+    "cool_slope": "0",
+    "r2_pct": "99.9044",
+    "cv_rmse_pct": "2.8208",
+    "trusted": true
+   },
+   "normalized_baseline": "3630.6623",
+   "normalized_latest": "3553.7088",
+   "change_pct": "-2.1195"
+  },
+  {
+   "account": "A0303",
+   "site": "S03",
+   "commodity": "water",
+   "rate_schedule": "WATER-A",
+   "baseline": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.5967",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.6016",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.6054",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "3.4316",
+    "trusted": true
+   },
+   "normalized_baseline": "217.7986",
+   "normalized_latest": "220.9736",
+   "change_pct": "1.4577"
+  },
+  {
+   "account": "A0401",
+   "site": "S04",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-A",
+   "baseline": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "698.0607",
+    "heat_slope": "0",
+    "cool_slope": "29.671",
+    "r2_pct": "98.4808",
+    "cv_rmse_pct": "2.5057",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 65F + cooling 65F",
+    "heat_base_f": 65,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "687.1241",
+    "heat_slope": "0.9668",
+    "cool_slope": "32.7342",
+    "r2_pct": "98.1947",
+    "cv_rmse_pct": "2.6943",
+    "trusted": true
+   },
+   "normalized_baseline": "293109.8006",
+   "normalized_latest": "297241.816",
+   "change_pct": "1.4097"
+  },
+  {
+   "account": "A0402",
+   "site": "S04",
+   "commodity": "gas",
+   "rate_schedule": "GAS-A",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "3.0826",
+    "heat_slope": "0.7836",
+    "cool_slope": "0",
+    "r2_pct": "99.7912",
+    "cv_rmse_pct": "3.6727",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "3.0127",
+    "heat_slope": "0.7895",
+    "cool_slope": "0",
+    "r2_pct": "99.8845",
+    "cv_rmse_pct": "2.7154",
+    "trusted": true
+   },
+   "normalized_baseline": "3655.6881",
+   "normalized_latest": "3649.1833",
+   "change_pct": "-0.1779"
+  },
+  {
+   "account": "A0403",
+   "site": "S04",
+   "commodity": "water",
+   "rate_schedule": "WATER-A",
+   "baseline": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.9038",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "3.0371",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.8931",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.4159",
+    "trusted": true
+   },
+   "normalized_baseline": "329.8748",
+   "normalized_latest": "325.9762",
+   "change_pct": "-1.1819"
+  },
+  {
+   "account": "A0501",
+   "site": "S05",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-B",
+   "baseline": {
+    "model": "base + heating 55F + cooling 65F",
+    "heat_base_f": 55,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "592.3856",
+    "heat_slope": "1.1659",
+    "cool_slope": "38.857",
+    "r2_pct": "99.0054",
+    "cv_rmse_pct": "2.9164",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "599.8325",
+    "heat_slope": "0",
+    "cool_slope": "39.3336",
+    "r2_pct": "97.448",
+    "cv_rmse_pct": "4.3176",
+    "trusted": true
+   },
+   "normalized_baseline": "269063.1535",
+   "normalized_latest": "269734.9865",
+   "change_pct": "0.2497"
+  },
+  {
+   "account": "A0502",
+   "site": "S05",
+   "commodity": "gas",
+   "rate_schedule": "GAS-A",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "1.9826",
+    "heat_slope": "1.5113",
+    "cool_slope": "0",
+    "r2_pct": "99.8952",
+    "cv_rmse_pct": "3.2751",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "2.122",
+    "heat_slope": "1.4969",
+    "cool_slope": "0",
+    "r2_pct": "99.8889",
+    "cv_rmse_pct": "3.2662",
+    "trusted": true
+   },
+   "normalized_baseline": "5604.2515",
+   "normalized_latest": "5608.5487",
+   "change_pct": "0.0767"
+  },
+  {
+   "account": "A0503",
+   "site": "S05",
+   "commodity": "water",
+   "rate_schedule": "WATER-A",
+   "baseline": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.7891",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.5729",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.7926",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "3.6584",
+    "trusted": true
+   },
+   "normalized_baseline": "288.0361",
+   "normalized_latest": "289.3031",
+   "change_pct": "0.4399"
+  },
+  {
+   "account": "A0601",
+   "site": "S06",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-A",
+   "baseline": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "560.053",
+    "heat_slope": "0",
+    "cool_slope": "18.5079",
+    "r2_pct": "96.5395",
+    "cv_rmse_pct": "3.1221",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "549.2062",
+    "heat_slope": "0",
+    "cool_slope": "19.179",
+    "r2_pct": "97.8829",
+    "cv_rmse_pct": "2.3186",
+    "trusted": true
+   },
+   "normalized_baseline": "228320.8026",
+   "normalized_latest": "225228.2928",
+   "change_pct": "-1.3545"
+  },
+  {
+   "account": "A0602",
+   "site": "S06",
+   "commodity": "gas",
+   "rate_schedule": "GAS-A",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "45.5463",
+    "heat_slope": "0.4698",
+    "cool_slope": "0",
+    "r2_pct": "94.327",
+    "cv_rmse_pct": "2.3308",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "44.5776",
+    "heat_slope": "0.649",
+    "cool_slope": "0",
+    "r2_pct": "94.3517",
+    "cv_rmse_pct": "3.1696",
+    "trusted": true
+   },
+   "normalized_baseline": "18141.4735",
+   "normalized_latest": "18366.6276",
+   "change_pct": "1.2411"
+  },
+  {
+   "account": "A0603",
+   "site": "S06",
+   "commodity": "water",
+   "rate_schedule": "WATER-A",
+   "baseline": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "1.4751",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "3.3653",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + cooling 60F",
+    "heat_base_f": null,
+    "cool_base_f": 60,
+    "bills": 12,
+    "base_per_day": "1.4528",
+    "heat_slope": "0",
+    "cool_slope": "0.0074",
+    "r2_pct": "77.4483",
+    "cv_rmse_pct": "1.8918",
+    "trusted": true
+   },
+   "normalized_baseline": "538.3973",
+   "normalized_latest": "545.3731",
+   "change_pct": "1.2957"
+  },
+  {
+   "account": "A0701",
+   "site": "S07",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-A",
+   "baseline": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "176.8533",
+    "heat_slope": "0",
+    "cool_slope": "12.8422",
+    "r2_pct": "99.4418",
+    "cv_rmse_pct": "2.4927",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 65F + cooling 60F",
+    "heat_base_f": 65,
+    "cool_base_f": 60,
+    "bills": 12,
+    "base_per_day": "166.5798",
+    "heat_slope": "0.6004",
+    "cool_slope": "8.9636",
+    "r2_pct": "98.9677",
+    "cv_rmse_pct": "2.8959",
+    "trusted": true
+   },
+   "normalized_baseline": "81136.07",
+   "normalized_latest": "81630.1636",
+   "change_pct": "0.609"
+  },
+  {
+   "account": "A0702",
+   "site": "S07",
+   "commodity": "gas",
+   "rate_schedule": "GAS-A",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.4852",
+    "heat_slope": "0.3518",
+    "cool_slope": "0",
+    "r2_pct": "99.9137",
+    "cv_rmse_pct": "3.0369",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "0.4988",
+    "heat_slope": "0.3581",
+    "cool_slope": "0",
+    "r2_pct": "99.9458",
+    "cv_rmse_pct": "2.4528",
+    "trusted": true
+   },
+   "normalized_baseline": "1313.2221",
+   "normalized_latest": "1338.3951",
+   "change_pct": "1.9169"
+  },
+  {
+   "account": "A0801",
+   "site": "S08",
+   "commodity": "electric",
+   "rate_schedule": "ELEC-B",
+   "baseline": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "3210.3162",
+    "heat_slope": "0",
+    "cool_slope": "53.1876",
+    "r2_pct": "89.4481",
+    "cv_rmse_pct": "2.9591",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + cooling 65F",
+    "heat_base_f": null,
+    "cool_base_f": 65,
+    "bills": 12,
+    "base_per_day": "3201.2488",
+    "heat_slope": "0",
+    "cool_slope": "70.181",
+    "r2_pct": "95.9455",
+    "cv_rmse_pct": "2.0745",
+    "trusted": true
+   },
+   "normalized_baseline": "1240452.7362",
+   "normalized_latest": "1259088.7595",
+   "change_pct": "1.5024"
+  },
+  {
+   "account": "A0802",
+   "site": "S08",
+   "commodity": "gas",
+   "rate_schedule": "GAS-B",
+   "baseline": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "9.8353",
+    "heat_slope": "4.5992",
+    "cool_slope": "0",
+    "r2_pct": "99.9179",
+    "cv_rmse_pct": "2.7375",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base + heating 60F",
+    "heat_base_f": 60,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "10.2957",
+    "heat_slope": "4.3697",
+    "cool_slope": "0",
+    "r2_pct": "99.966",
+    "cv_rmse_pct": "1.7618",
+    "trusted": true
+   },
+   "normalized_baseline": "18442.8156",
+   "normalized_latest": "17869.6825",
+   "change_pct": "-3.1076"
+  },
+  {
+   "account": "A0803",
+   "site": "S08",
+   "commodity": "water",
+   "rate_schedule": "WATER-A",
+   "baseline": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "2.2166",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "3.1755",
+    "trusted": true
+   },
+   "latest": {
+    "model": "base",
+    "heat_base_f": null,
+    "cool_base_f": null,
+    "bills": 12,
+    "base_per_day": "2.1964",
+    "heat_slope": "0",
+    "cool_slope": "0",
+    "r2_pct": null,
+    "cv_rmse_pct": "2.6915",
+    "trusted": true
+   },
+   "normalized_baseline": "809.0505",
+   "normalized_latest": "801.699",
+   "change_pct": "-0.9087"
+  }
+ ],
+ "eui": [
+  {
+   "site": "S01",
+   "name": "Main office",
+   "type": "office",
+   "sqft": 42000,
+   "kbtu": "2636830.34",
+   "eui": "62.7817",
+   "bills": 36,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S01",
+   "name": "Main office",
+   "type": "office",
+   "sqft": 42000,
+   "kbtu": "2668470.472",
+   "eui": "63.535",
+   "bills": 36,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S01",
+   "name": "Main office",
+   "type": "office",
+   "sqft": 42000,
+   "kbtu": "2441186.964",
+   "eui": "58.1235",
+   "bills": 36,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S02",
+   "name": "North warehouse",
+   "type": "warehouse",
+   "sqft": 85000,
+   "kbtu": "2695033.852",
+   "eui": "31.7063",
+   "bills": 36,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S02",
+   "name": "North warehouse",
+   "type": "warehouse",
+   "sqft": 85000,
+   "kbtu": "2788997.34",
+   "eui": "32.8117",
+   "bills": 36,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S02",
+   "name": "North warehouse",
+   "type": "warehouse",
+   "sqft": 85000,
+   "kbtu": "2690507.392",
+   "eui": "31.653",
+   "bills": 36,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S03",
+   "name": "Retail store",
+   "type": "retail",
+   "sqft": 18000,
+   "kbtu": "1719702.16",
+   "eui": "95.539",
+   "bills": 36,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S03",
+   "name": "Retail store",
+   "type": "retail",
+   "sqft": 18000,
+   "kbtu": "1667963.812",
+   "eui": "92.6647",
+   "bills": 36,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S03",
+   "name": "Retail store",
+   "type": "retail",
+   "sqft": 18000,
+   "kbtu": "1638813.62",
+   "eui": "91.0452",
+   "bills": 36,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S04",
+   "name": "Clinic",
+   "type": "clinic",
+   "sqft": 12000,
+   "kbtu": "1365422.656",
+   "eui": "113.7852",
+   "bills": 36,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S04",
+   "name": "Clinic",
+   "type": "clinic",
+   "sqft": 12000,
+   "kbtu": "1382070.424",
+   "eui": "115.1725",
+   "bills": 36,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S04",
+   "name": "Clinic",
+   "type": "clinic",
+   "sqft": 12000,
+   "kbtu": "1359231.124",
+   "eui": "113.2693",
+   "bills": 36,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S05",
+   "name": "Community center",
+   "type": "community",
+   "sqft": 24000,
+   "kbtu": "1474747.168",
+   "eui": "61.4478",
+   "bills": 36,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S05",
+   "name": "Community center",
+   "type": "community",
+   "sqft": 24000,
+   "kbtu": "1509179.24",
+   "eui": "62.8825",
+   "bills": 36,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S05",
+   "name": "Community center",
+   "type": "community",
+   "sqft": 24000,
+   "kbtu": "1464145.992",
+   "eui": "61.0061",
+   "bills": 36,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S06",
+   "name": "Restaurant",
+   "type": "restaurant",
+   "sqft": 6500,
+   "kbtu": "2600933.7",
+   "eui": "400.1436",
+   "bills": 36,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S06",
+   "name": "Restaurant",
+   "type": "restaurant",
+   "sqft": 6500,
+   "kbtu": "2573216.332",
+   "eui": "395.8794",
+   "bills": 36,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S06",
+   "name": "Restaurant",
+   "type": "restaurant",
+   "sqft": 6500,
+   "kbtu": "2599996.044",
+   "eui": "399.9994",
+   "bills": 35,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S07",
+   "name": "Branch office",
+   "type": "office",
+   "sqft": 5000,
+   "kbtu": "408750.904",
+   "eui": "81.7502",
+   "bills": 24,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S07",
+   "name": "Branch office",
+   "type": "office",
+   "sqft": 5000,
+   "kbtu": "427024.748",
+   "eui": "85.4049",
+   "bills": 24,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S07",
+   "name": "Branch office",
+   "type": "office",
+   "sqft": 5000,
+   "kbtu": "277655.848",
+   "eui": "55.5312",
+   "bills": 16,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S08",
+   "name": "Distribution center",
+   "type": "warehouse",
+   "sqft": 120000,
+   "kbtu": "6061020.756",
+   "eui": "50.5085",
+   "bills": 36,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S08",
+   "name": "Distribution center",
+   "type": "warehouse",
+   "sqft": 120000,
+   "kbtu": "6103444.832",
+   "eui": "50.862",
+   "bills": 35,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S08",
+   "name": "Distribution center",
+   "type": "warehouse",
+   "sqft": 120000,
+   "kbtu": "6102148.044",
+   "eui": "50.8512",
+   "bills": 35,
+   "fy": "FY2026"
+  }
+ ],
+ "costs": [
+  {
+   "site": "S01",
+   "name": "Main office",
+   "electric": 7172386,
+   "gas": 791740,
+   "water": 221010,
+   "total": 8185136,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S01",
+   "name": "Main office",
+   "electric": 7503327,
+   "gas": 922078,
+   "water": 228600,
+   "total": 8654005,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S01",
+   "name": "Main office",
+   "electric": 7304981,
+   "gas": 882011,
+   "water": 255200,
+   "total": 8442192,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S02",
+   "name": "North warehouse",
+   "electric": 5005775,
+   "gas": 1362738,
+   "water": 254790,
+   "total": 6623303,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S02",
+   "name": "North warehouse",
+   "electric": 5189866,
+   "gas": 1545158,
+   "water": 256606,
+   "total": 6991630,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S02",
+   "name": "North warehouse",
+   "electric": 5295964,
+   "gas": 1537130,
+   "water": 258550,
+   "total": 7091644,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S03",
+   "name": "Retail store",
+   "electric": 5175986,
+   "gas": 439637,
+   "water": 160680,
+   "total": 5776303,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S03",
+   "name": "Retail store",
+   "electric": 5264552,
+   "gas": 472114,
+   "water": 164810,
+   "total": 5901476,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S03",
+   "name": "Retail store",
+   "electric": 6597599,
+   "gas": 480660,
+   "water": 168350,
+   "total": 7246609,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S04",
+   "name": "Clinic",
+   "electric": 4238039,
+   "gas": 442544,
+   "water": 226500,
+   "total": 4907083,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S04",
+   "name": "Clinic",
+   "electric": 4464032,
+   "gas": 482886,
+   "water": 234230,
+   "total": 5181148,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S04",
+   "name": "Clinic",
+   "electric": 4556156,
+   "gas": 493808,
+   "water": 244150,
+   "total": 5294114,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S05",
+   "name": "Community center",
+   "electric": 3698828,
+   "gas": 621429,
+   "water": 202100,
+   "total": 4522357,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S05",
+   "name": "Community center",
+   "electric": 3920259,
+   "gas": 698469,
+   "water": 209800,
+   "total": 4828528,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S05",
+   "name": "Community center",
+   "electric": 4905317,
+   "gas": 700436,
+   "water": 213600,
+   "total": 5819353,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S06",
+   "name": "Restaurant",
+   "electric": 3324604,
+   "gas": 2047897,
+   "water": 360090,
+   "total": 5732591,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S06",
+   "name": "Restaurant",
+   "electric": 3189260,
+   "gas": 2180233,
+   "water": 371080,
+   "total": 5740573,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S06",
+   "name": "Restaurant",
+   "electric": 3489128,
+   "gas": 2244293,
+   "water": 370000,
+   "total": 6103421,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S07",
+   "name": "Branch office",
+   "electric": 1225281,
+   "gas": 179122,
+   "water": 0,
+   "total": 1404403,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S07",
+   "name": "Branch office",
+   "electric": 1324909,
+   "gas": 200187,
+   "water": 0,
+   "total": 1525096,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S07",
+   "name": "Branch office",
+   "electric": 1290939,
+   "gas": 16587,
+   "water": 0,
+   "total": 1307526,
+   "fy": "FY2026"
+  },
+  {
+   "site": "S08",
+   "name": "Distribution center",
+   "electric": 13744808,
+   "gas": 1834589,
+   "water": 519910,
+   "total": 16099307,
+   "fy": "FY2024"
+  },
+  {
+   "site": "S08",
+   "name": "Distribution center",
+   "electric": 14434187,
+   "gas": 1972345,
+   "water": 536860,
+   "total": 16943392,
+   "fy": "FY2025"
+  },
+  {
+   "site": "S08",
+   "name": "Distribution center",
+   "electric": 14988483,
+   "gas": 2043657,
+   "water": 501530,
+   "total": 17533670,
+   "fy": "FY2026"
+  }
+ ],
+ "unit_costs": [
+  {
+   "commodity": "electric",
+   "unit": "kWh",
+   "usage": 3545528,
+   "cents": 43573707,
+   "per_unit": "12.2898",
+   "fy": "FY2024"
+  },
+  {
+   "commodity": "electric",
+   "unit": "kWh",
+   "usage": 3485600,
+   "cents": 45289757,
+   "per_unit": "12.9934",
+   "fy": "FY2025"
+  },
+  {
+   "commodity": "electric",
+   "unit": "kWh",
+   "usage": 3410869,
+   "cents": 48162643,
+   "per_unit": "14.1203",
+   "fy": "FY2026"
+  },
+  {
+   "commodity": "gas",
+   "unit": "therms",
+   "usage": 68651,
+   "cents": 7717973,
+   "per_unit": "112.4233",
+   "fy": "FY2024"
+  },
+  {
+   "commodity": "gas",
+   "unit": "therms",
+   "usage": 72275,
+   "cents": 8473470,
+   "per_unit": "117.2393",
+   "fy": "FY2025"
+  },
+  {
+   "commodity": "gas",
+   "unit": "therms",
+   "usage": 69358,
+   "cents": 8397155,
+   "per_unit": "121.0697",
+   "fy": "FY2026"
+  },
+  {
+   "commodity": "water",
+   "unit": "kgal",
+   "usage": 2889,
+   "cents": 1940580,
+   "per_unit": "671.7134",
+   "fy": "FY2024"
+  },
+  {
+   "commodity": "water",
+   "unit": "kgal",
+   "usage": 2884,
+   "cents": 2004180,
+   "per_unit": "694.9307",
+   "fy": "FY2025"
+  },
+  {
+   "commodity": "water",
+   "unit": "kgal",
+   "usage": 2773,
+   "cents": 1991430,
+   "per_unit": "718.15",
+   "fy": "FY2026"
+  }
+ ],
+ "savings": [
+  {
+   "category": "rate review",
+   "site": "S03",
+   "account": "A0301",
+   "rule": "",
+   "bill_id": "",
+   "cents": 1288192,
+   "item": "Demand ratchet charges",
+   "reason": "11 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $12,881.92 above metered demand charges. Lower peaks, or ask about ratchet relief"
+  },
+  {
+   "category": "rate review",
+   "site": "S05",
+   "account": "A0501",
+   "rule": "",
+   "bill_id": "",
+   "cents": 1185184,
+   "item": "Demand ratchet charges",
+   "reason": "11 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $11,851.84 above metered demand charges. Lower peaks, or ask about ratchet relief"
+  },
+  {
+   "category": "rate review",
+   "site": "S05",
+   "account": "A0501",
+   "rule": "",
+   "bill_id": "",
+   "cents": 1015950,
+   "item": "Move to ELEC-A?",
+   "reason": "the last 12 bills re-rated on ELEC-A come to $38,287.64 against $48,447.14 on ELEC-B (21% less), if the account is eligible"
+  },
+  {
+   "category": "rate review",
+   "site": "S03",
+   "account": "A0301",
+   "rule": "",
+   "bill_id": "",
+   "cents": 785900,
+   "item": "Move to ELEC-A?",
+   "reason": "the last 12 bills re-rated on ELEC-A come to $57,549.56 against $65,408.56 on ELEC-B (12% less), if the account is eligible"
+  },
+  {
+   "category": "rate review",
+   "site": "S01",
+   "account": "A0101",
+   "rule": "",
+   "bill_id": "",
+   "cents": 512468,
+   "item": "Demand ratchet charges",
+   "reason": "10 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $5,124.68 above metered demand charges. Lower peaks, or ask about ratchet relief"
+  },
+  {
+   "category": "refund",
+   "site": "S06",
+   "account": "A0602",
+   "rule": "UA005",
+   "bill_id": "B000820",
+   "cents": 176976,
+   "item": "Duplicate bill",
+   "reason": "Apr 2024: same period 2024-03-15 to 2024-04-15 as an earlier bill; $1,769.76 billed again"
+  },
+  {
+   "category": "rate review",
+   "site": "S06",
+   "account": "A0602",
+   "rule": "",
+   "bill_id": "",
+   "cents": 176035,
+   "item": "Move to GAS-B?",
+   "reason": "the last 12 bills re-rated on GAS-B come to $20,366.99 against $22,127.34 on GAS-A (8% less), if the account is eligible"
+  },
+  {
+   "category": "usage",
+   "site": "S03",
+   "account": "A0301",
+   "rule": "UA010",
+   "bill_id": "B000567",
+   "cents": 119880,
+   "item": "Demand above the 12-month peak",
+   "reason": "Jul 2025: metered demand 213 kW, 61.4% above the previous 12-month peak of 132 kW"
+  },
+  {
+   "category": "refund",
+   "site": "S07",
+   "account": "A0701",
+   "rule": "UA005",
+   "bill_id": "B000822",
+   "cents": 114469,
+   "item": "Duplicate bill",
+   "reason": "Jun 2026: same period 2026-05-22 to 2026-06-19 as an earlier bill; $1,144.69 billed again"
+  },
+  {
+   "category": "rate review",
+   "site": "S02",
+   "account": "A0202",
+   "rule": "",
+   "bill_id": "",
+   "cents": 98359,
+   "item": "Move to GAS-B?",
+   "reason": "the last 12 bills re-rated on GAS-B come to $14,172.66 against $15,156.25 on GAS-A (6.5% less), if the account is eligible"
+  },
+  {
+   "category": "usage",
+   "site": "S05",
+   "account": "A0501",
+   "rule": "UA010",
+   "bill_id": "B000561",
+   "cents": 96200,
+   "item": "Demand above the 12-month peak",
+   "reason": "Jul 2025: metered demand 181 kW, 56% above the previous 12-month peak of 116 kW"
+  },
+  {
+   "category": "refund",
+   "site": "S02",
+   "account": "A0202",
+   "rule": "UA005",
+   "bill_id": "B000821",
+   "cents": 76802,
+   "item": "Duplicate bill",
+   "reason": "May 2024: same period 2024-04-06 to 2024-05-06 as an earlier bill; $768.02 billed again"
+  },
+  {
+   "category": "usage",
+   "site": "S08",
+   "account": "A0802",
+   "rule": "UA009",
+   "bill_id": "B000779",
+   "cents": 59705,
+   "item": "Usage above expectation",
+   "reason": "May 2026: 1,582 therms against an expected 976 (weather model), 1.62 times"
+  },
+  {
+   "category": "usage",
+   "site": "S07",
+   "account": "A0701",
+   "rule": "UA009",
+   "bill_id": "B000523",
+   "cents": 44958,
+   "item": "Usage above expectation",
+   "reason": "May 2025: 8,775 kWh against an expected 5,575 (weather model), 1.57 times"
+  },
+  {
+   "category": "rate review",
+   "site": "S02",
+   "account": "A0201",
+   "rule": "",
+   "bill_id": "",
+   "cents": 25456,
+   "item": "Demand ratchet charges",
+   "reason": "6 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $254.56 above metered demand charges. Lower peaks, or ask about ratchet relief"
+  },
+  {
+   "category": "refund",
+   "site": "S07",
+   "account": "A0702",
+   "rule": "UA012",
+   "bill_id": "B000672",
+   "cents": 24263,
+   "item": "Bill after the account closed",
+   "reason": "Dec 2025: period starts 2025-11-11, after the account closed on 2025-10-09; $242.63 billed"
+  },
+  {
+   "category": "refund",
+   "site": "S05",
+   "account": "A0501",
+   "rule": "UA008",
+   "bill_id": "B000285",
+   "cents": 24080,
+   "item": "Tax on an exempt account",
+   "reason": "Jul 2024: $240.80 tax on an account marked tax exempt"
+  },
+  {
+   "category": "refund",
+   "site": "S02",
+   "account": "A0201",
+   "rule": "UA001",
+   "bill_id": "B000266",
+   "cents": 23309,
+   "item": "Overcharge against the tariff",
+   "reason": "Jun 2024: billed $4,592.91, ELEC-B effective 2023-01-01 gives $4,359.82: overcharge of $233.09"
+  },
+  {
+   "category": "usage",
+   "site": "S06",
+   "account": "A0603",
+   "rule": "UA009",
+   "bill_id": "B000818",
+   "cents": 22343,
+   "item": "Usage above expectation",
+   "reason": "Jun 2026: 80 kgal against an expected 44 (weather model), 1.81 times"
+  },
+  {
+   "category": "refund",
+   "site": "S01",
+   "account": "A0101",
+   "rule": "UA001",
+   "bill_id": "B000483",
+   "cents": 22157,
+   "item": "Overcharge against the tariff",
+   "reason": "Apr 2025: billed $5,660.68, ELEC-B effective 2024-07-01 gives $5,439.11: overcharge of $221.57"
+  },
+  {
+   "category": "refund",
+   "site": "S05",
+   "account": "A0501",
+   "rule": "UA008",
+   "bill_id": "B000740",
+   "cents": 21095,
+   "item": "Tax on an exempt account",
+   "reason": "Mar 2026: $210.95 tax on an account marked tax exempt"
+  },
+  {
+   "category": "avoidable",
+   "site": "S08",
+   "account": "A0801",
+   "rule": "UA007",
+   "bill_id": "B000569",
+   "cents": 18755,
+   "item": "Late fee",
+   "reason": "Jul 2025: late fee of $187.55"
+  },
+  {
+   "category": "usage",
+   "site": "S01",
+   "account": "A0103",
+   "rule": "UA009",
+   "bill_id": "B000581",
+   "cents": 18229,
+   "item": "Usage above expectation",
+   "reason": "Aug 2025: 56 kgal against an expected 26 (weather model), 2.13 times"
+  },
+  {
+   "category": "rate review",
+   "site": "S08",
+   "account": "A0801",
+   "rule": "",
+   "bill_id": "",
+   "cents": 17760,
+   "item": "Demand ratchet charges",
+   "reason": "3 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $177.60 above metered demand charges. Lower peaks, or ask about ratchet relief"
+  },
+  {
+   "category": "refund",
+   "site": "S03",
+   "account": "A0301",
+   "rule": "UA001",
+   "bill_id": "B000359",
+   "cents": 15894,
+   "item": "Overcharge against the tariff",
+   "reason": "Oct 2024: billed $4,261.62, ELEC-B effective 2024-07-01 gives $4,102.68: overcharge of $158.94"
+  },
+  {
+   "category": "refund",
+   "site": "S07",
+   "account": "A0702",
+   "rule": "UA012",
+   "bill_id": "B000650",
+   "cents": 13103,
+   "item": "Bill after the account closed",
+   "reason": "Nov 2025: period starts 2025-10-10, after the account closed on 2025-10-09; $131.03 billed"
+  },
+  {
+   "category": "refund",
+   "site": "S03",
+   "account": "A0301",
+   "rule": "UA002",
+   "bill_id": "B000246",
+   "cents": 12000,
+   "item": "Total above the line items",
+   "reason": "May 2024: total $4,143.96, line items add to $4,023.96 (+$120)"
+  },
+  {
+   "category": "refund",
+   "site": "S02",
+   "account": "A0203",
+   "rule": "UA002",
+   "bill_id": "B000015",
+   "cents": 4500,
+   "item": "Total above the line items",
+   "reason": "Jul 2023: total $249, line items add to $204 (+$45)"
+  },
+  {
+   "category": "refund",
+   "site": "S05",
+   "account": "A0502",
+   "rule": "UA008",
+   "bill_id": "B000473",
+   "cents": 3479,
+   "item": "Tax on an exempt account",
+   "reason": "Mar 2025: $34.79 tax on an account marked tax exempt"
+  },
+  {
+   "category": "avoidable",
+   "site": "S01",
+   "account": "A0102",
+   "rule": "UA007",
+   "bill_id": "B000155",
+   "cents": 1723,
+   "item": "Late fee",
+   "reason": "Jan 2024: late fee of $17.23"
+  },
+  {
+   "category": "avoidable",
+   "site": "S03",
+   "account": "A0302",
+   "rule": "UA007",
+   "bill_id": "B000738",
+   "cents": 1427,
+   "item": "Late fee",
+   "reason": "Mar 2026: late fee of $14.27"
+  },
+  {
+   "category": "refund",
+   "site": "S04",
+   "account": "A0402",
+   "rule": "UA001",
+   "bill_id": "B000639",
+   "cents": 986,
+   "item": "Overcharge against the tariff",
+   "reason": "Oct 2025: billed $271.68, GAS-A effective 2024-11-01 gives $261.82: overcharge of $9.86"
+  },
+  {
+   "category": "avoidable",
+   "site": "S02",
+   "account": "A0203",
+   "rule": "UA007",
+   "bill_id": "B000293",
+   "cents": 306,
+   "item": "Late fee",
+   "reason": "Jul 2024: late fee of $3.06"
+  }
+ ],
+ "problems": []
+}

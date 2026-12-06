@@ -1,0 +1,15 @@
+rate_schedule,commodity,utility,effective,fixed_cents,block_limits,block_rates_mc,demand_cents_per_kw,ratchet_pct,ratchet_months,tax_bp
+ELEC-A,electric,Example Electric Co-op,2023-01-01,2500,2000,14200;13100,0,0,0,600
+ELEC-A,electric,Example Electric Co-op,2024-07-01,2700,2000,14900;13800,0,0,0,600
+ELEC-A,electric,Example Electric Co-op,2025-07-01,2900,2000,15400;14300,0,0,0,600
+ELEC-B,electric,Example Electric Co-op,2023-01-01,9500,10000,7600;7000,1350,80,11,600
+ELEC-B,electric,Example Electric Co-op,2024-07-01,9500,10000,8000;7400,1420,80,11,600
+ELEC-B,electric,Example Electric Co-op,2025-07-01,9900,10000,8300;7700,1480,80,11,600
+GAS-A,gas,Example Gas Utility,2023-01-01,1800,200,118000;104000,0,0,0,400
+GAS-A,gas,Example Gas Utility,2024-11-01,1800,200,125000;110000,0,0,0,400
+GAS-A,gas,Example Gas Utility,2025-11-01,2000,200,129000;113000,0,0,0,400
+GAS-B,gas,Example Gas Utility,2023-01-01,12500,1000,96000;82000,0,0,0,400
+GAS-B,gas,Example Gas Utility,2024-11-01,12500,1000,101000;86000,0,0,0,400
+GAS-B,gas,Example Gas Utility,2025-11-01,13000,1000,104000;89000,0,0,0,400
+WATER-A,water,Example Water District,2023-01-01,3500,20;80,520000;610000;740000,0,0,0,0
+WATER-A,water,Example Water District,2025-01-01,3800,20;80,550000;650000;790000,0,0,0,0

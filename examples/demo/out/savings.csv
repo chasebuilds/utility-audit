@@ -1,0 +1,34 @@
+rank,category,site,account,rule,bill_id,cents,item,reason
+1,rate review,S03,A0301,,,1288192,Demand ratchet charges,"11 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $12,881.92 above metered demand charges. Lower peaks, or ask about ratchet relief"
+2,rate review,S05,A0501,,,1185184,Demand ratchet charges,"11 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $11,851.84 above metered demand charges. Lower peaks, or ask about ratchet relief"
+3,rate review,S05,A0501,,,1015950,Move to ELEC-A?,"the last 12 bills re-rated on ELEC-A come to $38,287.64 against $48,447.14 on ELEC-B (21% less), if the account is eligible"
+4,rate review,S03,A0301,,,785900,Move to ELEC-A?,"the last 12 bills re-rated on ELEC-A come to $57,549.56 against $65,408.56 on ELEC-B (12% less), if the account is eligible"
+5,rate review,S01,A0101,,,512468,Demand ratchet charges,"10 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $5,124.68 above metered demand charges. Lower peaks, or ask about ratchet relief"
+6,refund,S06,A0602,UA005,B000820,176976,Duplicate bill,"Apr 2024: same period 2024-03-15 to 2024-04-15 as an earlier bill; $1,769.76 billed again"
+7,rate review,S06,A0602,,,176035,Move to GAS-B?,"the last 12 bills re-rated on GAS-B come to $20,366.99 against $22,127.34 on GAS-A (8% less), if the account is eligible"
+8,usage,S03,A0301,UA010,B000567,119880,Demand above the 12-month peak,"Jul 2025: metered demand 213 kW, 61.4% above the previous 12-month peak of 132 kW"
+9,refund,S07,A0701,UA005,B000822,114469,Duplicate bill,"Jun 2026: same period 2026-05-22 to 2026-06-19 as an earlier bill; $1,144.69 billed again"
+10,rate review,S02,A0202,,,98359,Move to GAS-B?,"the last 12 bills re-rated on GAS-B come to $14,172.66 against $15,156.25 on GAS-A (6.5% less), if the account is eligible"
+11,usage,S05,A0501,UA010,B000561,96200,Demand above the 12-month peak,"Jul 2025: metered demand 181 kW, 56% above the previous 12-month peak of 116 kW"
+12,refund,S02,A0202,UA005,B000821,76802,Duplicate bill,May 2024: same period 2024-04-06 to 2024-05-06 as an earlier bill; $768.02 billed again
+13,usage,S08,A0802,UA009,B000779,59705,Usage above expectation,"May 2026: 1,582 therms against an expected 976 (weather model), 1.62 times"
+14,usage,S07,A0701,UA009,B000523,44958,Usage above expectation,"May 2025: 8,775 kWh against an expected 5,575 (weather model), 1.57 times"
+15,rate review,S02,A0201,,,25456,Demand ratchet charges,"6 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $254.56 above metered demand charges. Lower peaks, or ask about ratchet relief"
+16,refund,S07,A0702,UA012,B000672,24263,Bill after the account closed,"Dec 2025: period starts 2025-11-11, after the account closed on 2025-10-09; $242.63 billed"
+17,refund,S05,A0501,UA008,B000285,24080,Tax on an exempt account,Jul 2024: $240.80 tax on an account marked tax exempt
+18,refund,S02,A0201,UA001,B000266,23309,Overcharge against the tariff,"Jun 2024: billed $4,592.91, ELEC-B effective 2023-01-01 gives $4,359.82: overcharge of $233.09"
+19,usage,S06,A0603,UA009,B000818,22343,Usage above expectation,"Jun 2026: 80 kgal against an expected 44 (weather model), 1.81 times"
+20,refund,S01,A0101,UA001,B000483,22157,Overcharge against the tariff,"Apr 2025: billed $5,660.68, ELEC-B effective 2024-07-01 gives $5,439.11: overcharge of $221.57"
+21,refund,S05,A0501,UA008,B000740,21095,Tax on an exempt account,Mar 2026: $210.95 tax on an account marked tax exempt
+22,avoidable,S08,A0801,UA007,B000569,18755,Late fee,Jul 2025: late fee of $187.55
+23,usage,S01,A0103,UA009,B000581,18229,Usage above expectation,"Aug 2025: 56 kgal against an expected 26 (weather model), 2.13 times"
+24,rate review,S08,A0801,,,17760,Demand ratchet charges,"3 of the last 12 bills were billed on the ratchet (a share of an earlier peak) rather than metered demand; $177.60 above metered demand charges. Lower peaks, or ask about ratchet relief"
+25,refund,S03,A0301,UA001,B000359,15894,Overcharge against the tariff,"Oct 2024: billed $4,261.62, ELEC-B effective 2024-07-01 gives $4,102.68: overcharge of $158.94"
+26,refund,S07,A0702,UA012,B000650,13103,Bill after the account closed,"Nov 2025: period starts 2025-10-10, after the account closed on 2025-10-09; $131.03 billed"
+27,refund,S03,A0301,UA002,B000246,12000,Total above the line items,"May 2024: total $4,143.96, line items add to $4,023.96 (+$120)"
+28,refund,S02,A0203,UA002,B000015,4500,Total above the line items,"Jul 2023: total $249, line items add to $204 (+$45)"
+29,refund,S05,A0502,UA008,B000473,3479,Tax on an exempt account,Mar 2025: $34.79 tax on an account marked tax exempt
+30,avoidable,S01,A0102,UA007,B000155,1723,Late fee,Jan 2024: late fee of $17.23
+31,avoidable,S03,A0302,UA007,B000738,1427,Late fee,Mar 2026: late fee of $14.27
+32,refund,S04,A0402,UA001,B000639,986,Overcharge against the tariff,"Oct 2025: billed $271.68, GAS-A effective 2024-11-01 gives $261.82: overcharge of $9.86"
+33,avoidable,S02,A0203,UA007,B000293,306,Late fee,Jul 2024: late fee of $3.06

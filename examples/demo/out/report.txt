@@ -1,0 +1,125 @@
+utility-audit 0.1.0: Example utility bill audit policy
+All data is synthetic. Modeled on common utility bill audit and energy management practice; not an energy audit, not engineering or legal advice.
+
+Data: 8 sites, 23 accounts, 822 bills (5 left out), periods 2023-06-05 to 2026-06-22, fiscal years FY2024, FY2025, FY2026. 0 input problems, 36 findings.
+
+What stands out:
+- Across 8 sites and 23 accounts, 822 bills ending Jul 2023 to Jun 2026 came to $1,678,548.60: electric $1,373,046.66, gas $245,917.48, water $59,584.46.
+- Re-rating 817 kept bills against their tariffs found 5 off by more than the tolerance; 4 of them overcharged, by $623.46 in all.
+- Refund candidates from billing errors come to $5,331.13 across 14 items (UA001, UA002, UA005, UA008, UA012); the largest: duplicate bill on A0602, $1,769.76.
+- A demand spike at S03 (A0301) in Jul 2025: metered demand 213 kW, 61.4% above the previous 12-month peak of 132 kW. Through the demand ratchet it added $11,591.36 to the demand charges of 11 later bills.
+- 23 of 23 accounts have a trusted baseline weather fit (CV(RMSE) at most 20%); 16 use a weather term, the strongest A0802 gas (base + heating 60F, R squared 99.9%); the loosest trusted fit is A0302 at 5%.
+- Weather-normalized annual use, baseline year against the latest 12 bills, moved between -3.1% (A0802 gas) and +2.3% (A0101 electric) across 23 accounts.
+- 4 bills used more than 30% above expectation; the largest, A0103 water at S01 in Aug 2025, was 2.1 times expected. The excess cost about $1,452.35 in energy charges.
+- In FY2026, energy use intensity ranged from 31.7 kBtu per sq ft (S02, warehouse) to 400 (S06, restaurant).
+- From FY2024 to FY2026, cost per unit went from 12.29 to 14.12 cents per kWh, $1.12 to $1.21 per therm and $6.72 to $7.18 per kgal.
+- Rate review: 4 accounts would have cost less on another schedule over the last 12 bills; the largest is A0501, $10,159.50 less on ELEC-A, if the account is eligible.
+- 2 runs of estimated reads and 4 late fees ($222.11) are habits worth fixing: ask for actual reads and pay on time.
+- 36 findings across 12 rules; 5 bills left out of the numbers (duplicates and bills after an account closed).
+
+Caveat: A finding is an item to check with the utility, not proof of an overcharge. The utility may have a reason the bills alone do not show, such as a rider, a correction or a meter change. Ask before you dispute.
+
+Findings by rule:
+UA001   5  Charges differ from the tariff (kept, overcharge is a refund candidate)
+UA002   3  Total is not the sum of the line items (kept, excess is a refund candidate)
+UA003   3  Billing period gap or unusual length (kept, check the reads)
+UA004   2  Billing period overlap (kept, overlap days may be billed twice)
+UA005   3  Duplicate bill (left out, whole bill is a refund candidate if paid)
+UA006   2  Estimated reads in a row (kept, ask for actual reads)
+UA007   4  Late fee (kept, fee is avoidable)
+UA008   3  Tax on an exempt account (kept, tax is a refund candidate)
+UA009   4  Usage spike (kept, investigate the site)
+UA010   2  Demand spike (kept, a ratchet may carry it forward)
+UA011   3  Units or meter multiplier mismatch (kept for cost, left out of usage analysis)
+UA012   2  Bill for a closed account (left out, whole bill is a refund candidate if paid)
+
+Weather fits (baseline; latest; normalized change):
+A0101 electric base + cooling 65F, R2 99.2%, CV(RMSE) 2.4%; CV(RMSE) 2.9%; +2.3%
+A0102 gas      base + heating 60F, R2 99.9%, CV(RMSE) 2.5%; CV(RMSE) 2.1%; +0.1%
+A0103 water    base, R2 n/a, CV(RMSE) 2.9%; CV(RMSE) 2.7%; +0.8%
+A0201 electric base + cooling 70F, R2 95.7%, CV(RMSE) 2.8%; CV(RMSE) 2.4%; -1.2%
+A0202 gas      base + heating 60F, R2 99.9%, CV(RMSE) 3.5%; CV(RMSE) 3.2%; +0.2%
+A0203 water    base, R2 n/a, CV(RMSE) 2.9%; CV(RMSE) 2.9%; -1.9%
+A0301 electric base + cooling 65F, R2 98%, CV(RMSE) 3.4%; CV(RMSE) 3.2%; -2.5%
+A0302 gas      base + heating 60F, R2 99.8%, CV(RMSE) 5%; CV(RMSE) 2.8%; -2.1%
+A0303 water    base, R2 n/a, CV(RMSE) 2.6%; CV(RMSE) 3.4%; +1.5%
+A0401 electric base + cooling 65F, R2 98.5%, CV(RMSE) 2.5%; CV(RMSE) 2.7%; +1.4%
+A0402 gas      base + heating 60F, R2 99.8%, CV(RMSE) 3.7%; CV(RMSE) 2.7%; -0.2%
+A0403 water    base, R2 n/a, CV(RMSE) 3%; CV(RMSE) 2.4%; -1.2%
+A0501 electric base + heating 55F + cooling 65F, R2 99%, CV(RMSE) 2.9%; CV(RMSE) 4.3%; +0.2%
+A0502 gas      base + heating 60F, R2 99.9%, CV(RMSE) 3.3%; CV(RMSE) 3.3%; +0.1%
+A0503 water    base, R2 n/a, CV(RMSE) 2.6%; CV(RMSE) 3.7%; +0.4%
+A0601 electric base + cooling 65F, R2 96.5%, CV(RMSE) 3.1%; CV(RMSE) 2.3%; -1.4%
+A0602 gas      base + heating 60F, R2 94.3%, CV(RMSE) 2.3%; CV(RMSE) 3.2%; +1.2%
+A0603 water    base, R2 n/a, CV(RMSE) 3.4%; CV(RMSE) 1.9%; +1.3%
+A0701 electric base + cooling 65F, R2 99.4%, CV(RMSE) 2.5%; CV(RMSE) 2.9%; +0.6%
+A0702 gas      base + heating 60F, R2 99.9%, CV(RMSE) 3%; CV(RMSE) 2.5%; +1.9%
+A0801 electric base + cooling 65F, R2 89.4%, CV(RMSE) 3%; CV(RMSE) 2.1%; +1.5%
+A0802 gas      base + heating 60F, R2 99.9%, CV(RMSE) 2.7%; CV(RMSE) 1.8%; -3.1%
+A0803 water    base, R2 n/a, CV(RMSE) 3.2%; CV(RMSE) 2.7%; -0.9%
+
+Energy use intensity, kBtu per sq ft (FY2024, FY2025, FY2026):
+S01 Main office: 62.8, 63.5, 58.1
+S02 North warehouse: 31.7, 32.8, 31.7
+S03 Retail store: 95.5, 92.7, 91
+S04 Clinic: 113.8, 115.2, 113.3
+S05 Community center: 61.4, 62.9, 61
+S06 Restaurant: 400.1, 395.9, 400
+S07 Branch office: 81.8, 85.4, 55.5
+S08 Distribution center: 50.5, 50.9, 50.9
+
+Savings list by category (rate review items overlap, so its sum is not a saving): refund $5,331.13 (14), avoidable $222.11 (4), rate review $51,053.04 (9), usage $3,613.15 (6)
+Top 15 of 33:
+  1.   $12,881.92 rate review A0301 Demand ratchet charges
+  2.   $11,851.84 rate review A0501 Demand ratchet charges
+  3.   $10,159.50 rate review A0501 Move to ELEC-A?
+  4.       $7,859 rate review A0301 Move to ELEC-A?
+  5.    $5,124.68 rate review A0101 Demand ratchet charges
+  6.    $1,769.76 refund      A0602 Duplicate bill
+  7.    $1,760.35 rate review A0602 Move to GAS-B?
+  8.    $1,198.80 usage       A0301 Demand above the 12-month peak
+  9.    $1,144.69 refund      A0701 Duplicate bill
+ 10.      $983.59 rate review A0202 Move to GAS-B?
+ 11.         $962 usage       A0501 Demand above the 12-month peak
+ 12.      $768.02 refund      A0202 Duplicate bill
+ 13.      $597.05 usage       A0802 Usage above expectation
+ 14.      $449.58 usage       A0701 Usage above expectation
+ 15.      $254.56 rate review A0201 Demand ratchet charges
+
+Every finding:
+UA001 A0101 2025-04-03 B000483: billed $5,660.68, ELEC-B effective 2024-07-01 gives $5,439.11: overcharge of $221.57
+UA001 A0201 2024-06-16 B000266: billed $4,592.91, ELEC-B effective 2023-01-01 gives $4,359.82: overcharge of $233.09
+UA001 A0202 2025-04-04 B000485: billed $1,310.12, GAS-A effective 2024-11-01 gives $1,453.61: undercharge of $143.49; the utility may back-bill it
+UA001 A0301 2024-10-17 B000359: billed $4,261.62, ELEC-B effective 2024-07-01 gives $4,102.68: overcharge of $158.94
+UA001 A0402 2025-10-21 B000639: billed $271.68, GAS-A effective 2024-11-01 gives $261.82: overcharge of $9.86
+UA002 A0103 2025-01-09 B000418: total $159.50, line items add to $184.50 (-$25)
+UA002 A0203 2023-07-19 B000015: total $249, line items add to $204 (+$45)
+UA002 A0301 2024-05-19 B000246: total $4,143.96, line items add to $4,023.96 (+$120)
+UA003 A0603 2026-03-22 B000753: 31 days with no bill between 2026-01-22 and 2026-02-23
+UA003 A0803 2024-08-21 B000320: a 60-day billing period, outside 25 to 35 days
+UA003 A0803 2026-05-21 B000796: 31 days with no bill between 2026-03-22 and 2026-04-23
+UA004 A0102 2025-03-20 B000475: starts 2025-02-17, 4 days before the previous bill ended on 2025-02-20
+UA004 A0603 2024-03-22 B000206: starts 2024-02-20, 5 days before the previous bill ended on 2024-02-24
+UA005 A0202 2024-05-06 B000821: same period 2024-04-06 to 2024-05-06 as an earlier bill; $768.02 billed again
+UA005 A0602 2024-04-15 B000820: same period 2024-03-15 to 2024-04-15 as an earlier bill; $1,769.76 billed again
+UA005 A0701 2026-06-19 B000822: same period 2026-05-22 to 2026-06-19 as an earlier bill; $1,144.69 billed again
+UA006 A0602 2025-06-15 B000540: 3 estimated reads in a row, Mar 2025 to May 2025; this true-up bill shows 2,857 therms
+UA006 A0803 2025-11-21 B000665: 4 estimated reads in a row, Jul 2025 to Oct 2025; this true-up bill shows 142 kgal
+UA007 A0102 2024-01-20 B000155: late fee of $17.23
+UA007 A0203 2024-07-20 B000293: late fee of $3.06
+UA007 A0302 2026-03-09 B000738: late fee of $14.27
+UA007 A0801 2025-07-19 B000569: late fee of $187.55
+UA008 A0501 2024-07-11 B000285: $240.80 tax on an account marked tax exempt
+UA008 A0501 2026-03-12 B000740: $210.95 tax on an account marked tax exempt
+UA008 A0502 2025-03-17 B000473: $34.79 tax on an account marked tax exempt
+UA009 A0103 2025-08-10 B000581: 56 kgal against an expected 26 (weather model), 2.13 times
+UA009 A0603 2026-06-22 B000818: 80 kgal against an expected 44 (weather model), 1.81 times
+UA009 A0701 2025-05-19 B000523: 8,775 kWh against an expected 5,575 (weather model), 1.57 times
+UA009 A0802 2026-05-06 B000779: 1,582 therms against an expected 976 (weather model), 1.62 times
+UA010 A0301 2025-07-19 B000567: metered demand 213 kW, 61.4% above the previous 12-month peak of 132 kW
+UA010 A0501 2025-07-13 B000561: metered demand 181 kW, 56% above the previous 12-month peak of 116 kW
+UA011 A0101 2025-10-05 B000622: meter multiplier 1 on the bill, 40 on file: usage may be off by a factor of 40
+UA011 A0403 2026-02-14 B000721: usage is in ccf, but a water account bills in kgal
+UA011 A0601 2025-05-04 B000507: usage is in MWh, but an electric account bills in kWh
+UA012 A0702 2025-11-10 B000650: period starts 2025-10-10, after the account closed on 2025-10-09; $131.03 billed
+UA012 A0702 2025-12-10 B000672: period starts 2025-11-11, after the account closed on 2025-10-09; $242.63 billed

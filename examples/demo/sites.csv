@@ -1,0 +1,9 @@
+site,name,type,floor_area_sqft,accounts
+S01,Main office,office,42000,A0101;A0102;A0103
+S02,North warehouse,warehouse,85000,A0201;A0202;A0203
+S03,Retail store,retail,18000,A0301;A0302;A0303
+S04,Clinic,clinic,12000,A0401;A0402;A0403
+S05,Community center,community,24000,A0501;A0502;A0503
+S06,Restaurant,restaurant,6500,A0601;A0602;A0603
+S07,Branch office,office,5000,A0701;A0702
+S08,Distribution center,warehouse,120000,A0801;A0802;A0803

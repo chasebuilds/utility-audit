@@ -1,0 +1,60 @@
+# utility-audit policy. Every number here is an ILLUSTRATIVE EXAMPLE. Findings are items to
+# check with the utility, not proof of an overcharge. Not an energy audit, not engineering
+# or legal advice.
+
+[policy]
+name = "Example utility bill audit policy"
+
+[years]
+# First month of the fiscal year, 1 to 12. A bill belongs to the fiscal year its period
+# ends in, named by the calendar year the fiscal year ends in.
+start_month = 7
+
+[billing]
+# A re-rated bill is off when billed and re-rated tariff charges differ by more than the
+# larger of tolerance_cents and tolerance_bp (basis points, 100 = 1%) of the re-rated amount.
+tolerance_cents = 100
+tolerance_bp = 100
+# A billing period shorter than min_days or longer than max_days is unusual (UA003).
+min_days = 25
+max_days = 35
+# A gap is more than gap_days days between one bill's end and the next bill's start.
+gap_days = 2
+# This many estimated reads in a row or more is UA006.
+estimated_streak = 3
+
+[spikes]
+# Usage more than usage_pct percent above the expectation is a usage spike (UA009).
+usage_pct = 30
+# Metered demand more than demand_pct percent above the highest of the previous 12 months
+# is a demand spike (UA010).
+demand_pct = 25
+
+[weather]
+# Base temperature for the degree days the report shows, in whole degrees Fahrenheit.
+base_f = 65
+# Change-point search: the base temperatures tried for heating and cooling degree days.
+heating_bases_f = [50, 55, 60, 65]
+cooling_bases_f = [60, 65, 70, 75]
+
+[fit]
+# The baseline is each account's first baseline_bills usable bills.
+baseline_bills = 12
+# A fit needs at least min_bills bills.
+min_bills = 9
+# A fit is trusted when CV(RMSE) is at most max_cv_rmse_pct percent. A model with weather
+# terms is kept only when its R squared is at least min_r2_pct percent; otherwise the
+# account gets the mean model (no weather term).
+max_cv_rmse_pct = 20
+min_r2_pct = 50
+
+[eui]
+# Site energy conversion factors, kBtu per unit, written as decimal strings.
+kbtu_per_kwh = "3.412"
+kbtu_per_therm = "100"
+
+[savings]
+# A rate schedule is a rate review candidate when re-rating the last review_bills bills on
+# it costs at least rate_review_min_pct percent less than the current schedule.
+review_bills = 12
+rate_review_min_pct = 3

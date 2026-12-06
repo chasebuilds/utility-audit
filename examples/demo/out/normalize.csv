@@ -1,0 +1,47 @@
+account,site,commodity,unit,fit,model,heat_base_f,cool_base_f,bills,base_per_day,heat_slope,cool_slope,r2_pct,cv_rmse_pct,trusted,normalized_annual,change_pct
+A0101,S01,electric,kWh,baseline,base + cooling 65F,,65,12,"1,289.9081",,74.6007,99.2,2.4,yes,"567,157",
+A0101,S01,electric,kWh,latest,base + heating 65F + cooling 65F,65,65,12,"1,276.3694",3.4877,76.9124,98.5,2.9,yes,"580,236",2.3
+A0102,S01,gas,therms,baseline,base + heating 60F,60,,12,5.1048,1.5466,,99.9,2.5,yes,"6,858",
+A0102,S01,gas,therms,latest,base + heating 60F + cooling 70F,60,70,12,4.6285,1.5882,0.0692,99.9,2.1,yes,"6,865",0.1
+A0103,S01,water,kgal,baseline,base,,,12,0.8775,,,,2.9,yes,320,
+A0103,S01,water,kgal,latest,base,,,12,0.8842,,,,2.7,yes,323,0.8
+A0201,S02,electric,kWh,baseline,base + cooling 70F,,70,12,"1,104.5949",,47.4144,95.7,2.8,yes,"435,233",
+A0201,S02,electric,kWh,latest,base + heating 50F + cooling 60F,50,60,12,"1,075.1915",1.8849,17.1757,94.9,2.4,yes,"430,224",-1.2
+A0202,S02,gas,therms,baseline,base + heating 60F,60,,12,3.0273,3.4647,,99.9,3.5,yes,"12,294",
+A0202,S02,gas,therms,latest,base + heating 60F,60,,12,2.9412,3.4825,,99.9,3.2,yes,"12,320",0.2
+A0203,S02,water,kgal,baseline,base,,,12,1.0108,,,,2.9,yes,369,
+A0203,S02,water,kgal,latest,base,,,12,0.9916,,,,2.9,yes,362,-1.9
+A0301,S03,electric,kWh,baseline,base + cooling 65F,,65,12,904.4563,,47.6634,98,3.4,yes,"391,680",
+A0301,S03,electric,kWh,latest,base + cooling 65F,,65,12,893.9351,,42.9699,97.6,3.2,yes,"381,778",-2.5
+A0302,S03,gas,therms,baseline,base + heating 60F,60,,12,1.9634,0.9023,,99.8,5,yes,"3,631",
+A0302,S03,gas,therms,latest,base + heating 60F,60,,12,1.9831,0.8763,,99.9,2.8,yes,"3,554",-2.1
+A0303,S03,water,kgal,baseline,base,,,12,0.5967,,,,2.6,yes,218,
+A0303,S03,water,kgal,latest,base,,,12,0.6054,,,,3.4,yes,221,1.5
+A0401,S04,electric,kWh,baseline,base + cooling 65F,,65,12,698.0607,,29.671,98.5,2.5,yes,"293,110",
+A0401,S04,electric,kWh,latest,base + heating 65F + cooling 65F,65,65,12,687.1241,0.9668,32.7342,98.2,2.7,yes,"297,242",1.4
+A0402,S04,gas,therms,baseline,base + heating 60F,60,,12,3.0826,0.7836,,99.8,3.7,yes,"3,656",
+A0402,S04,gas,therms,latest,base + heating 60F,60,,12,3.0127,0.7895,,99.9,2.7,yes,"3,649",-0.2
+A0403,S04,water,kgal,baseline,base,,,12,0.9038,,,,3,yes,330,
+A0403,S04,water,kgal,latest,base,,,12,0.8931,,,,2.4,yes,326,-1.2
+A0501,S05,electric,kWh,baseline,base + heating 55F + cooling 65F,55,65,12,592.3856,1.1659,38.857,99,2.9,yes,"269,063",
+A0501,S05,electric,kWh,latest,base + cooling 65F,,65,12,599.8325,,39.3336,97.4,4.3,yes,"269,735",0.2
+A0502,S05,gas,therms,baseline,base + heating 60F,60,,12,1.9826,1.5113,,99.9,3.3,yes,"5,604",
+A0502,S05,gas,therms,latest,base + heating 60F,60,,12,2.122,1.4969,,99.9,3.3,yes,"5,609",0.1
+A0503,S05,water,kgal,baseline,base,,,12,0.7891,,,,2.6,yes,288,
+A0503,S05,water,kgal,latest,base,,,12,0.7926,,,,3.7,yes,289,0.4
+A0601,S06,electric,kWh,baseline,base + cooling 65F,,65,12,560.053,,18.5079,96.5,3.1,yes,"228,321",
+A0601,S06,electric,kWh,latest,base + cooling 65F,,65,12,549.2062,,19.179,97.9,2.3,yes,"225,228",-1.4
+A0602,S06,gas,therms,baseline,base + heating 60F,60,,12,45.5463,0.4698,,94.3,2.3,yes,"18,141",
+A0602,S06,gas,therms,latest,base + heating 60F,60,,12,44.5776,0.649,,94.4,3.2,yes,"18,367",1.2
+A0603,S06,water,kgal,baseline,base,,,12,1.4751,,,,3.4,yes,538,
+A0603,S06,water,kgal,latest,base + cooling 60F,,60,12,1.4528,,0.0074,77.4,1.9,yes,545,1.3
+A0701,S07,electric,kWh,baseline,base + cooling 65F,,65,12,176.8533,,12.8422,99.4,2.5,yes,"81,136",
+A0701,S07,electric,kWh,latest,base + heating 65F + cooling 60F,65,60,12,166.5798,0.6004,8.9636,99,2.9,yes,"81,630",0.6
+A0702,S07,gas,therms,baseline,base + heating 60F,60,,12,0.4852,0.3518,,99.9,3,yes,"1,313",
+A0702,S07,gas,therms,latest,base + heating 60F,60,,12,0.4988,0.3581,,99.9,2.5,yes,"1,338",1.9
+A0801,S08,electric,kWh,baseline,base + cooling 65F,,65,12,"3,210.3162",,53.1876,89.4,3,yes,"1,240,453",
+A0801,S08,electric,kWh,latest,base + cooling 65F,,65,12,"3,201.2488",,70.181,95.9,2.1,yes,"1,259,089",1.5
+A0802,S08,gas,therms,baseline,base + heating 60F,60,,12,9.8353,4.5992,,99.9,2.7,yes,"18,443",
+A0802,S08,gas,therms,latest,base + heating 60F,60,,12,10.2957,4.3697,,100,1.8,yes,"17,870",-3.1
+A0803,S08,water,kgal,baseline,base,,,12,2.2166,,,,3.2,yes,809,
+A0803,S08,water,kgal,latest,base,,,12,2.1964,,,,2.7,yes,802,-0.9

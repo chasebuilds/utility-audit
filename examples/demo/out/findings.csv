@@ -1,0 +1,37 @@
+rule,site,account,bill_id,period_end,cents,detail
+UA001,S01,A0101,B000483,2025-04-03,22157,"billed $5,660.68, ELEC-B effective 2024-07-01 gives $5,439.11: overcharge of $221.57"
+UA001,S02,A0201,B000266,2024-06-16,23309,"billed $4,592.91, ELEC-B effective 2023-01-01 gives $4,359.82: overcharge of $233.09"
+UA001,S02,A0202,B000485,2025-04-04,0,"billed $1,310.12, GAS-A effective 2024-11-01 gives $1,453.61: undercharge of $143.49; the utility may back-bill it"
+UA001,S03,A0301,B000359,2024-10-17,15894,"billed $4,261.62, ELEC-B effective 2024-07-01 gives $4,102.68: overcharge of $158.94"
+UA001,S04,A0402,B000639,2025-10-21,986,"billed $271.68, GAS-A effective 2024-11-01 gives $261.82: overcharge of $9.86"
+UA002,S01,A0103,B000418,2025-01-09,0,"total $159.50, line items add to $184.50 (-$25)"
+UA002,S02,A0203,B000015,2023-07-19,4500,"total $249, line items add to $204 (+$45)"
+UA002,S03,A0301,B000246,2024-05-19,12000,"total $4,143.96, line items add to $4,023.96 (+$120)"
+UA003,S06,A0603,B000753,2026-03-22,0,31 days with no bill between 2026-01-22 and 2026-02-23
+UA003,S08,A0803,B000320,2024-08-21,0,"a 60-day billing period, outside 25 to 35 days"
+UA003,S08,A0803,B000796,2026-05-21,0,31 days with no bill between 2026-03-22 and 2026-04-23
+UA004,S01,A0102,B000475,2025-03-20,0,"starts 2025-02-17, 4 days before the previous bill ended on 2025-02-20"
+UA004,S06,A0603,B000206,2024-03-22,0,"starts 2024-02-20, 5 days before the previous bill ended on 2024-02-24"
+UA005,S02,A0202,B000821,2024-05-06,76802,same period 2024-04-06 to 2024-05-06 as an earlier bill; $768.02 billed again
+UA005,S06,A0602,B000820,2024-04-15,176976,"same period 2024-03-15 to 2024-04-15 as an earlier bill; $1,769.76 billed again"
+UA005,S07,A0701,B000822,2026-06-19,114469,"same period 2026-05-22 to 2026-06-19 as an earlier bill; $1,144.69 billed again"
+UA006,S06,A0602,B000540,2025-06-15,0,"3 estimated reads in a row, Mar 2025 to May 2025; this true-up bill shows 2,857 therms"
+UA006,S08,A0803,B000665,2025-11-21,0,"4 estimated reads in a row, Jul 2025 to Oct 2025; this true-up bill shows 142 kgal"
+UA007,S01,A0102,B000155,2024-01-20,1723,late fee of $17.23
+UA007,S02,A0203,B000293,2024-07-20,306,late fee of $3.06
+UA007,S03,A0302,B000738,2026-03-09,1427,late fee of $14.27
+UA007,S08,A0801,B000569,2025-07-19,18755,late fee of $187.55
+UA008,S05,A0501,B000285,2024-07-11,24080,$240.80 tax on an account marked tax exempt
+UA008,S05,A0501,B000740,2026-03-12,21095,$210.95 tax on an account marked tax exempt
+UA008,S05,A0502,B000473,2025-03-17,3479,$34.79 tax on an account marked tax exempt
+UA009,S01,A0103,B000581,2025-08-10,18229,"56 kgal against an expected 26 (weather model), 2.13 times"
+UA009,S06,A0603,B000818,2026-06-22,22343,"80 kgal against an expected 44 (weather model), 1.81 times"
+UA009,S07,A0701,B000523,2025-05-19,44958,"8,775 kWh against an expected 5,575 (weather model), 1.57 times"
+UA009,S08,A0802,B000779,2026-05-06,59705,"1,582 therms against an expected 976 (weather model), 1.62 times"
+UA010,S03,A0301,B000567,2025-07-19,119880,"metered demand 213 kW, 61.4% above the previous 12-month peak of 132 kW"
+UA010,S05,A0501,B000561,2025-07-13,96200,"metered demand 181 kW, 56% above the previous 12-month peak of 116 kW"
+UA011,S01,A0101,B000622,2025-10-05,0,"meter multiplier 1 on the bill, 40 on file: usage may be off by a factor of 40"
+UA011,S04,A0403,B000721,2026-02-14,0,"usage is in ccf, but a water account bills in kgal"
+UA011,S06,A0601,B000507,2025-05-04,0,"usage is in MWh, but an electric account bills in kWh"
+UA012,S07,A0702,B000650,2025-11-10,13103,"period starts 2025-10-10, after the account closed on 2025-10-09; $131.03 billed"
+UA012,S07,A0702,B000672,2025-12-10,24263,"period starts 2025-11-11, after the account closed on 2025-10-09; $242.63 billed"
